@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mlt title="Peppe Gne Gne Animated" producer="main_bin" version="7.0.0">
+  <profile description="HD 1080p 10s" frame_rate_num="30" frame_rate_den="1" width="1920" height="480" progressive="1"/>
+  <playlist id="main_bin"/>
+
+  <producer id="background">
+    <property name="resource">789998D0-DC82-4B9A-B84F-ECA447DE3C7A.png</property>
+    <property name="length">300</property>
+    <property name="mlt_service">pixbuf</property>
+  </producer>
+
+  <!-- Glow pulsante -->
+  <filter id="glow">
+    <property name="mlt_service">brightness</property>
+    <property name="start">-10</property>
+    <property name="end">10</property>
+    <property name="in">0</property>
+    <property name="out">300</property>
+  </filter>
+
+  <!-- Scie luminose diagonali -->
+  <producer id="light_streaks">
+    <property name="mlt_service">noise</property>
+    <property name="resource">/dev/null</property>
+    <property name="length">300</property>
+  </producer>
+  <filter id="light_color">
+    <property name="mlt_service">color</property>
+    <property name="start">#FFCC00</property>
+    <property name="end">#FF3300</property>
+  </filter>
+  <filter id="motion">
+    <property name="mlt_service">movit.lift_gamma_gain</property>
+    <property name="gain">1.2 0.9 0.7</property>
+  </filter>
+
+  <!-- Zoom dinamico -->
+  <filter id="zoom">
+    <property name="mlt_service">affine</property>
+    <property name="transition">linear</property>
+    <property name="keyframes">0=1.0;300=1.1</property>
+  </filter>
+
+  <tractor id="tractor0">
+    <track producer="background"/>
+    <filter filter="glow"/>
+    <filter filter="zoom"/>
+  </tractor>
+
+  <consumer id="consumer0">
+    <property name="mlt_service">sdl2</property>
+    <property name="real_time">1</property>
+  </consumer>
+
+  <playlist id="playlist0">
+    <entry producer="tractor0"/>
+  </playlist>
+
+  <tractor id="maintractor">
+    <track producer="playlist0"/>
+  </tractor>
+
+</mlt>
